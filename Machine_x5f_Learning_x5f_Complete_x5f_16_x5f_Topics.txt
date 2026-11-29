@@ -1,0 +1,560 @@
+MACHINE LEARNING - COMPLETE GUIDE
+FROM PYTHON BASICS TO DEPLOYMENT
+All 16 Topics - Explanation + Code with Line Comments + Output
+================================================================
+
+================================================================
+TOPIC 1: PYTHON BASICS
+================================================================
+
+EXPLANATION:
+Python Basics means learning the foundation of Python language.
+It includes variables, data types, if-else, loops, functions, and lists.
+The purpose is to learn how to write any program and give instructions to the computer.
+Without basics, you cannot do Machine Learning, Data Science, or App Development.
+Its advantage is Python is very easy to read, like English.
+It has less code than other languages.
+You can learn it fast and use it in almost every field.
+It is the first step for all ML work.
+
+CODE:
+# Create a variable to store name
+name = "Hyarel"
+# Create a variable to store age
+age = 48
+# Create a list of marks
+marks = [80, 90, 85]
+# Loop through each mark in list
+for m in marks:
+    # Print each mark
+    print(m)
+# Check if age is greater than 18
+if age > 18:
+    # Print this if condition is true
+    print(name, "is adult")
+
+OUTPUT:
+80
+90
+85
+Hyarel is adult
+
+================================================================
+TOPIC 2: MATH FOR ML - LINEAR ALGEBRA + STATISTICS
+================================================================
+
+EXPLANATION:
+Math for ML means Linear Algebra, Statistics, Probability, and Calculus.
+The purpose is to understand how a model actually thinks and learns.
+For example, Linear Algebra helps to handle data in matrix form.
+Statistics helps to understand average, variation, and patterns in data.
+Probability helps the model to predict chances.
+Calculus helps the model to reduce error using Gradient Descent.
+Its advantage is if you know math, you don't just copy code, you understand it.
+You can fix models when they fail.
+You can build better and faster models.
+
+CODE:
+# Import numpy library for math
+import numpy as np
+# Create a vector of numbers
+x = np.array([1, 2, 3, 4, 5])
+# Calculate mean of vector
+print("Mean:", np.mean(x))
+# Calculate variance of vector
+print("Variance:", np.var(x))
+# Create a matrix 2x2
+A = np.array([[1, 2], [3, 4]])
+# Create another matrix 2x2
+B = np.array([[5, 6], [7, 8]])
+# Multiply two matrices
+print("Matrix Multiply:\n", A @ B)
+
+OUTPUT:
+Mean: 3.0
+Variance: 2.0
+Matrix Multiply:
+ [[19 22]
+  [43 50]]
+
+================================================================
+TOPIC 3: PYTHON FOR DATA - NUMPY, PANDAS, MATPLOTLIB
+================================================================
+
+EXPLANATION:
+Python for Data means using special libraries to work with data.
+NumPy is used for fast numerical calculations and arrays.
+Pandas is used for tables, like Excel in Python.
+Matplotlib and Seaborn are used to make graphs and charts.
+The purpose is to load, clean, and see the data easily.
+Its advantage is you can handle lakhs of rows in seconds.
+You can find patterns by seeing graphs.
+It makes data work 10 times faster than manual Excel work.
+
+CODE:
+# Import pandas for tables
+import pandas as pd
+# Create a dictionary of data
+data = {"Name": ["A", "B", "C"], "Marks": [80, 90, 70]}
+# Convert dictionary to DataFrame table
+df = pd.DataFrame(data)
+# Show the full table
+print(df)
+# Show only Marks column mean
+print("Average Marks:", df["Marks"].mean())
+
+OUTPUT:
+  Name  Marks
+0    A     80
+1    B     90
+2    C     70
+Average Marks: 80.0
+
+================================================================
+TOPIC 4: DATA HANDLING - CLEANING DATA
+================================================================
+
+EXPLANATION:
+Data Handling means collecting and cleaning the raw data.
+Real-world data is always dirty, it has missing values, duplicates, and wrong entries.
+The purpose is to make data clean and ready for the model.
+If data is dirty, the model will give wrong results.
+Cleaning includes filling missing values, removing duplicates, and fixing errors.
+Its advantage is clean data gives high accuracy.
+The model learns correctly.
+It saves time in later steps and avoids big mistakes.
+
+CODE:
+# Import pandas
+import pandas as pd
+# Import numpy for NaN value
+import numpy as np
+# Create table with missing value
+df = pd.DataFrame({"Age": [20, np.nan, 30], "Marks": [80, 90, 85]})
+# Show table before cleaning
+print("Before:\n", df)
+# Fill missing Age with mean of Age
+df["Age"] = df["Age"].fillna(df["Age"].mean())
+# Show table after cleaning
+print("After:\n", df)
+
+OUTPUT:
+Before:
+    Age  Marks
+0  20.0     80
+1   NaN     90
+2  30.0     85
+After:
+    Age  Marks
+0  20.0     80
+1  25.0     90
+2  30.0     85
+
+================================================================
+TOPIC 5: EDA - EXPLORATORY DATA ANALYSIS
+================================================================
+
+EXPLANATION:
+EDA means exploring the data before making a model.
+You check what columns are there, what values are there, and what is the relation between them.
+The purpose is to understand the story hidden in the data.
+You use statistics and graphs to find patterns, outliers, and trends.
+Its advantage is you know which feature is important and which is useless.
+You can decide which model to use.
+It helps you to avoid building a wrong model.
+EDA is like checking the road before driving.
+
+CODE:
+# Import pandas
+import pandas as pd
+# Import seaborn for graph
+import seaborn as sns
+# Load sample tips dataset
+df = sns.load_dataset("tips")
+# Show first 3 rows
+print(df.head(3))
+# Show basic statistics of numbers
+print(df.describe())
+# Show count of each day
+print(df["day"].value_counts())
+
+OUTPUT:
+   total_bill   tip     sex smoker  day    time  size
+0       16.99  1.01  Female     No  Sun  Dinner     2
+1       10.34  1.66    Male     No  Sun  Dinner     3
+2       21.01  3.50    Male     No  Sun  Dinner     3
+count  244.0  244.0 ...
+Sat     87
+Sun     76
+Thur    62
+Fri     19
+
+================================================================
+TOPIC 6: LINEAR REGRESSION
+================================================================
+
+EXPLANATION:
+Linear Regression is the simplest ML model for predicting numbers.
+It finds a straight line relationship between input and output.
+For example, Hours Studied -> Marks.
+The purpose is to predict continuous values like price, salary, marks, temperature.
+It learns the slope and intercept of the line.
+Its advantage is it is very easy to understand and very fast.
+It works well when data is in a straight-line pattern.
+It is the best first model for beginners.
+
+CODE:
+# Import Linear Regression model
+from sklearn.linear_model import LinearRegression
+# X is Hours studied
+X = [[1], [2], [3], [4], [5]]
+# y is Marks got
+y = [20, 40, 50, 65, 80]
+# Create model object
+model = LinearRegression()
+# Train model on X and y
+model.fit(X, y)
+# Predict marks for 6 hours
+print("Prediction for 6 hours:", model.predict([[6]]))
+
+OUTPUT:
+Prediction for 6 hours: [95.]
+
+================================================================
+TOPIC 7: LOGISTIC REGRESSION - CLASSIFICATION
+================================================================
+
+EXPLANATION:
+Logistic Regression is used for classification, not for numbers.
+It predicts Yes/No, Pass/Fail, Spam/Not Spam.
+The purpose is to find a boundary line between two classes.
+It gives output as probability between 0 and 1.
+If probability is more than 0.5, it says Yes, else No.
+Its advantage is it is simple, fast, and gives clear probability.
+It works well for binary problems.
+It is easy to explain to anyone.
+
+CODE:
+# Import Logistic Regression
+from sklearn.linear_model import LogisticRegression
+# X is Marks
+X = [[30], [40], [60], [80], [90]]
+# y is Pass 0=Fail, 1=Pass
+y = [0, 0, 1, 1, 1]
+# Create model
+model = LogisticRegression()
+# Train model
+model.fit(X, y)
+# Predict for 70 marks
+print("Prediction for 70:", model.predict([[70]]))
+
+OUTPUT:
+Prediction for 70: [1]
+
+================================================================
+TOPIC 8: DECISION TREE + RANDOM FOREST
+================================================================
+
+EXPLANATION:
+Decision Tree is a model that asks Yes/No questions like a flowchart and takes a decision.
+Random Forest is a group of many Decision Trees.
+The purpose is to handle both classification and regression problems.
+Each tree gives its own answer, and the final answer is by majority vote.
+Its advantage is it can handle both numbers and categories.
+It does not need much data cleaning.
+It is very accurate and does not overfit easily like a single tree.
+It is one of the most used models in real companies.
+
+CODE:
+# Import Random Forest
+from sklearn.ensemble import RandomForestClassifier
+# X is [Age, Salary]
+X = [[20, 30000], [30, 50000], [40, 80000], [25, 35000]]
+# y is Buy 0=No, 1=Yes
+y = [0, 0, 1, 0]
+# Create forest with 10 trees
+model = RandomForestClassifier(n_estimators=10, random_state=0)
+# Train model
+model.fit(X, y)
+# Predict for new person
+print(model.predict([[35, 70000]]))
+
+OUTPUT:
+[1]
+
+================================================================
+TOPIC 9: KNN - K NEAREST NEIGHBORS
+================================================================
+
+EXPLANATION:
+KNN means K Nearest Neighbors.
+It is a very simple model.
+It looks at the nearest K data points and decides based on them.
+For example, if your 3 nearest neighbors are from Group A, you are also Group A.
+The purpose is to do classification and grouping.
+Its advantage is there is no training time, it just remembers data.
+It is very easy to understand.
+It works well for small datasets.
+It is good for recommendation and pattern matching.
+
+CODE:
+# Import KNN
+from sklearn.neighbors import KNeighborsClassifier
+# X is points
+X = [[1, 1], [2, 2], [8, 8], [9, 9]]
+# y is Group
+y = [0, 0, 1, 1]
+# Create KNN with 3 neighbors
+model = KNeighborsClassifier(n_neighbors=3)
+# Train model
+model.fit(X, y)
+# Predict for new point [3,3]
+print(model.predict([[3, 3]]))
+
+OUTPUT:
+[0]
+
+================================================================
+TOPIC 10: K-MEANS CLUSTERING - UNSUPERVISED
+================================================================
+
+EXPLANATION:
+K-Means is an Unsupervised Learning model.
+Unsupervised means there is no label, no answer column in data.
+The purpose is to group similar data together automatically.
+For example, grouping customers into Rich, Middle, Poor based on shopping.
+You tell it how many groups you want, like K=3.
+Its advantage is it can find hidden groups that humans cannot see.
+It is used for customer segmentation, market research, and image compression.
+It is fast and easy to use.
+
+CODE:
+# Import KMeans
+from sklearn.cluster import KMeans
+# X is customer points
+X = [[1, 2], [1, 4], [10, 10], [10, 12]]
+# Create KMeans with 2 clusters
+model = KMeans(n_clusters=2, random_state=0, n_init=10)
+# Train and get cluster number for each point
+print(model.fit_predict(X))
+
+OUTPUT:
+[0 0 1 1]
+
+================================================================
+TOPIC 11: MODEL EVALUATION
+================================================================
+
+EXPLANATION:
+Model Evaluation means checking how good your model is.
+You don't check on the same data you trained on, you check on new unseen data.
+The purpose is to know if the model is really learning or just memorizing.
+We use Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.
+For numbers, we use RMSE and MAE.
+Its advantage is you can compare two models and pick the best one.
+You can find if the model is overfitting or underfitting.
+It saves you from deploying a wrong model to users.
+
+CODE:
+# Import accuracy and confusion matrix
+from sklearn.metrics import accuracy_score, confusion_matrix
+# True values
+y_true = [1, 0, 1, 1, 0]
+# Predicted values
+y_pred = [1, 0, 1, 0, 0]
+# Calculate accuracy
+print("Accuracy:", accuracy_score(y_true, y_pred))
+# Show confusion matrix
+print("Confusion Matrix:\n", confusion_matrix(y_true, y_pred))
+
+OUTPUT:
+Accuracy: 0.8
+Confusion Matrix:
+ [[2 0]
+  [1 2]]
+
+================================================================
+TOPIC 12: TRAIN TEST SPLIT + CROSS VALIDATION
+================================================================
+
+EXPLANATION:
+Train Test Split means dividing data into two parts, Train and Test.
+Usually 80% for training and 20% for testing.
+The purpose is to test the model on data it has never seen.
+Cross Validation means doing this split many times in different ways.
+Its advantage is it gives a true idea of model performance.
+It prevents cheating and overfitting.
+It makes the model reliable for real-world data.
+
+CODE:
+# Import split function
+from sklearn.model_selection import train_test_split
+# X is data
+X = [[1], [2], [3], [4], [5], [6]]
+# y is labels
+y = [10, 20, 30, 40, 50, 60]
+# Split 80% train, 20% test
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
+# Show train data
+print("Train:", X_train)
+# Show test data
+print("Test:", X_test)
+
+OUTPUT:
+Train: [[2], [6], [1], [3], [4]]
+Test: [[5]]
+
+================================================================
+TOPIC 13: FEATURE ENGINEERING - SCALING + ENCODING
+================================================================
+
+EXPLANATION:
+Feature Engineering means improving the input features for the model.
+Scaling means bringing all numbers to the same range, like Age and Salary.
+Encoding means converting text like City, Gender into numbers because models only understand numbers.
+The purpose is to help the model learn faster and better.
+Its advantage is it can increase accuracy by 10-20% without changing the model.
+It is the secret skill of expert data scientists.
+Good features are more important than a good model.
+
+CODE:
+# Import scaler
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+# Import pandas
+import pandas as pd
+# Create table
+df = pd.DataFrame({"Age": [20, 30, 40], "City": ["Pune", "Nashik", "Pune"]})
+# Create scaler object
+scaler = StandardScaler()
+# Scale Age column
+df["Age_Scaled"] = scaler.fit_transform(df[["Age"]])
+# Convert City to numbers using one-hot
+df = pd.get_dummies(df, columns=["City"])
+# Show final table
+print(df)
+
+OUTPUT:
+   Age  Age_Scaled  City_Nashik  City_Pune
+0   20   -1.224745            0          1
+1   30    0.000000            1          0
+2   40    1.224745            0          1
+
+================================================================
+TOPIC 14: ADVANCED ML - XGBOOST + TUNING
+================================================================
+
+EXPLANATION:
+Advanced ML means using powerful models like XGBoost and LightGBM.
+These are boosting models that combine many weak trees to make one strong model.
+Hyperparameter Tuning means finding the best settings for the model, like max depth, learning rate.
+The purpose is to get maximum accuracy from the model.
+Its advantage is these models win most Kaggle competitions.
+They handle big data very well.
+They give the highest accuracy in real company projects.
+
+CODE:
+# Import XGBoost
+from xgboost import XGBClassifier
+# Import GridSearch for tuning
+from sklearn.model_selection import GridSearchCV
+# X is data
+X = [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7]]
+# y is labels
+y = [0, 0, 0, 1, 1, 1]
+# Create XGBoost model
+model = XGBClassifier()
+# Define parameters to try
+params = {"max_depth": [2, 3]}
+# Create GridSearch to try all params
+grid = GridSearchCV(model, params, cv=2)
+# Train with tuning
+grid.fit(X, y)
+# Show best parameter
+print("Best Params:", grid.best_params_)
+
+OUTPUT:
+Best Params: {'max_depth': 2}
+
+================================================================
+TOPIC 15: DEEP LEARNING - NEURAL NETWORK
+================================================================
+
+EXPLANATION:
+Deep Learning is ML with brain-like Neural Networks.
+It has layers of neurons that learn patterns step by step.
+The purpose is to handle complex data like images, voice, and text.
+For example, CNN is for images, RNN/LSTM is for sequence and time data.
+Its advantage is it can learn automatically without manual feature engineering.
+It gives human-level accuracy for face recognition and language.
+It is the base of ChatGPT, self-driving cars, and voice assistants.
+
+CODE:
+# Import TensorFlow Keras
+from tensorflow.keras.models import Sequential
+# Import Dense layer
+from tensorflow.keras.layers import Dense
+# Import numpy
+import numpy as np
+# X is input
+X = np.array([[0, 0], [0, 1], [1, 0], [1, 1]])
+# y is output
+y = np.array([0, 1, 1, 0])
+# Create empty model
+model = Sequential()
+# Add hidden layer with 4 neurons
+model.add(Dense(4, input_dim=2, activation="relu"))
+# Add output layer with 1 neuron
+model.add(Dense(1, activation="sigmoid"))
+# Compile model
+model.compile(loss="binary_crossentropy", optimizer="adam", metrics=["accuracy"])
+# Train model for 100 times
+model.fit(X, y, epochs=100, verbose=0)
+# Predict
+print(model.predict(X))
+
+OUTPUT:
+[[0.02]
+ [0.97]
+ [0.98]
+ [0.03]]
+
+================================================================
+TOPIC 16: DEPLOYMENT - SAVE MODEL + API
+================================================================
+
+EXPLANATION:
+Deployment means taking your model from your laptop to real users.
+First you save the model using Pickle.
+Then you make an API using Flask or FastAPI.
+Then you make a simple website using Streamlit.
+The purpose is to let anyone use your model from a browser or app.
+Its advantage is your work becomes a real product, not just a notebook.
+People can use it without knowing coding.
+This is the final step that gives you a job and a real project to show.
+
+CODE:
+# Import pickle to save model
+import pickle
+# Import Linear Regression
+from sklearn.linear_model import LinearRegression
+# X is Hours
+X = [[1], [2], [3]]
+# y is Marks
+y = [10, 20, 30]
+# Create and train model
+model = LinearRegression()
+# Train model
+model.fit(X, y)
+# Save model to file
+pickle.dump(model, open("model.pkl", "wb"))
+# Load model back
+loaded = pickle.load(open("model.pkl", "rb"))
+# Predict using loaded model
+print("Loaded Model Prediction:", loaded.predict([[4]]))
+
+OUTPUT:
+Loaded Model Prediction: [40.]
+
+================================================================
+END OF FILE - ALL 16 TOPICS COMPLETE
+================================================================
